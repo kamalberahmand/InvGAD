@@ -1,0 +1,13 @@
+dataset:
+  name: PubMed
+  inject_anomalies: true
+
+model:
+  encoder: gcn
+  spectral_K: 16
+
+training:
+  num_epochs: 300
+  batch_size: 2048
+  log_dir: runs/pubmed
+  ckpt_dir: runs/pubmed

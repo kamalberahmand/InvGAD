@@ -1,0 +1,24 @@
+dataset:
+  name: yelpchi               # expects ./datasets/yelpchi.pt
+  inject_anomalies: false     # YelpChi has organic anomaly labels.
+
+model:
+  encoder: gcn
+  encoder_layers: 3
+  hidden_dim: 128
+  out_dim: 128
+  spectral_K: 16
+  rho_min: 0.3
+  rho_a: 0.5
+  lambda_s: 1.0e-2
+  lambda_a: 1.0e-2
+  beta_s:   1.0e-2
+  alpha: 0.5
+
+training:
+  seed: 0
+  num_epochs: 500
+  batch_size: 4096
+  patience: 50
+  log_dir: runs/yelpchi
+  ckpt_dir: runs/yelpchi

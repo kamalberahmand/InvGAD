@@ -1,0 +1,13 @@
+dataset:
+  name: Citeseer
+  inject_anomalies: true
+
+model:
+  encoder: gcn
+  spectral_K: 8
+
+training:
+  num_epochs: 300
+  batch_size: 1024
+  log_dir: runs/citeseer
+  ckpt_dir: runs/citeseer

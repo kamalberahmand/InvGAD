@@ -1,0 +1,55 @@
+# =============================================================================
+# Default configuration for InvGAD.
+#
+# Override any field by passing a different YAML to `scripts/train.py
+# --config <path>`, or by passing CLI flags.
+# =============================================================================
+
+dataset:
+  name: Cora                 # Cora | Citeseer | PubMed | yelpchi | amazon | ...
+  root: ./datasets           # Where Planetoid / .pt files live.
+  inject_anomalies: true     # Apply DOMINANT injection on citation graphs.
+  p_struct: 0.05             # Fraction of nodes flagged structural.
+  p_attr: 0.05               # Fraction of nodes flagged attribute.
+
+model:
+  encoder: gcn               # gcn | gat | sage
+  encoder_layers: 2
+  encoder_dropout: 0.5
+  hidden_dim: 128
+  out_dim: 128
+  spectral_K: 16             # Bottom-K Laplacian eigenvectors used by CI.
+  ci_hidden: 32
+  ai_hidden: 64
+
+  # Sparsity floors / targets.
+  rho_min: 0.2               # Minimum edge retention (CI module).
+  rho_a:   0.7               # Target average feature retention (AI module).
+
+  # Loss weights.
+  lambda_s: 1.0e-2           # Weight of the CI sparsity regularizer.
+  lambda_a: 1.0e-2           # Weight of the AI sparsity regularizer.
+  beta_s:   1.0e-1           # Spectral fidelity anchor.
+
+  # Temperatures.
+  tau_gumbel: 1.0            # Gumbel-sigmoid temperature for the views.
+  tau_contrastive: 0.5       # InfoNCE temperature.
+
+  # Anomaly score mixing coefficient.
+  alpha: 0.5                 # s = alpha * s_CI + (1 - alpha) * s_AI
+
+training:
+  seed: 0
+  device: auto               # auto | cuda | cpu
+  lr: 1.0e-3
+  weight_decay: 5.0e-5
+  batch_size: 1024
+  num_epochs: 300
+  warmup_epochs: 10          # Soft Gumbel for the first N epochs.
+  patience: 30               # Early stopping on the InfoNCE-variance proxy.
+  proxy_window: 5            # Smoothing window for the proxy.
+  log_every: 10
+  eval_every: 25             # Diagnostic AUROC log frequency.
+  log_dir: runs/default
+  ckpt_dir: runs/default
+  cache_dir: .cache

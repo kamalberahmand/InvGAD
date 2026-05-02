@@ -1,0 +1,25 @@
+dataset:
+  name: Cora
+  inject_anomalies: true
+  p_struct: 0.05
+  p_attr: 0.05
+
+model:
+  encoder: gcn
+  encoder_layers: 2
+  hidden_dim: 128
+  out_dim: 128
+  spectral_K: 8
+  rho_min: 0.2
+  rho_a: 0.7
+  lambda_s: 1.0e-2
+  lambda_a: 1.0e-2
+  beta_s:   1.0e-1
+  alpha: 0.5
+
+training:
+  seed: 0
+  num_epochs: 300
+  batch_size: 1024
+  log_dir: runs/cora
+  ckpt_dir: runs/cora
